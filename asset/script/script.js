@@ -1,0 +1,55 @@
+const header = document.querySelector('header')
+const toggle = document.querySelector('.toggle')
+
+function setMenu(open) {
+  header.classList.toggle('open', open)
+  toggle.setAttribute('aria-expanded', String(open))
+}
+
+toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')))
+document.addEventListener('click', event => {
+  if (!header.contains(event.target) || event.target.closest('a')) setMenu(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    setMenu(false)
+    toggle.focus()
+  }
+})
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) setMenu(false)
+})
+
+const slides = document.querySelectorAll('.slide')
+const counter = document.querySelector('.counter b')
+const track = document.querySelector('.track')
+let current = 0
+
+function changeSlide(step) {
+  slides[current].inert = true
+  slides[current].classList.remove('active')
+  current = (current + step + slides.length) % slides.length
+  slides[current].inert = false
+  slides[current].classList.add('active')
+  counter.textContent = String(current + 1).padStart(2, '0')
+  track.style.setProperty('--offset', current * 100 + '%')
+}
+
+const [previous, next] = document.querySelectorAll('.controls button')
+previous.addEventListener('click', () => changeSlide(-1))
+next.addEventListener('click', () => changeSlide(1))
+
+const map = document.querySelector('#mappa')
+const places = document.querySelectorAll('.places button')
+const addresses = document.querySelectorAll('.offices a')
+
+places.forEach((place, index) => {
+  place.addEventListener('click', () => {
+    if (place.getAttribute('aria-pressed') === 'true') return
+    places.forEach(button => button.setAttribute('aria-pressed', String(button === place)))
+    const url = new URL(map.src)
+    url.searchParams.set('q', new URL(addresses[index].href).searchParams.get('query'))
+    map.title = 'Google Maps · ' + place.textContent
+    map.src = url.href
+  })
+})

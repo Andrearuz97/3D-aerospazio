@@ -182,19 +182,21 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 .views img, .views input { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; margin: 0 }
 .views img:first-child { object-position: 79% center }
 .views img:nth-child(2) { clip-path: inset(0 calc(100% - var(--position)) 0 0); object-position: 25% 60% }
-.views span { position: absolute; top: 16px; left: 16px; font-size: 13px; font-weight: 750; padding: 5px 12px; background: #05182ee6; border-radius: 4px }
-.views span + span { right: 16px; left: auto }
-.views input { opacity: 0; cursor: ew-resize; touch-action: pan-y }
-.views:focus-within { outline: 3px solid var(--orange); outline-offset: 4px }
-.handle { position: absolute; left: var(--position); width: 2px; height: 100%; background: white; display: grid; align-items: center; justify-items: center }
-.handle svg { width: 46px; height: 46px; border-radius: 50%; padding: 11px; background: var(--orange); color: var(--ink); margin-left: -22px; box-shadow: 0 2px 12px #071d3555 }
+.views { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: ew-resize }
+.views > * { pointer-events: none }
+.views input { opacity: 0 }
+.handle { position: absolute; left: var(--position); width: 2px; height: 100%; background: white }
+.handle svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 46px; height: 46px; border-radius: 50%; padding: 10px; background: var(--orange); color: var(--ink); box-shadow: 0 2px 12px #071d3555 }
+.views[data-full] .handle { visibility: hidden }
+.view-options { margin-top: 12px; display: grid; grid-template-columns: repeat(3,1fr); background: #eef3f8; padding: 4px; border-radius: 9px }
+.view-options button { min-height: 44px; border-radius: 6px; font-size: clamp(12px,3.5vw,15px); font-weight: 750 }
+.view-options button[aria-pressed=true] { color: white; background: var(--ink) }
 .experiment { margin-top: 64px; display: grid; grid-template-columns: 1fr 1.35fr; gap: 6%; align-items: center; padding: clamp(22px,3vw,54px); border-radius: 12px; background: #f1f5f8 }
 .experiment h3 { font-size: clamp(30px,3vw,54px); line-height: 1.12; letter-spacing: -.05em }
 #scenario { aspect-ratio: 1.7; overflow: hidden; border-radius: 8px }
 #scenario img { width: 100%; height: 100%; object-fit: cover }
 .hero { touch-action: pan-y pinch-zoom }
 .offices { column-gap: 8% }
-.views input { touch-action: pan-y pinch-zoom }
 .views:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px }
 .experiment > *, .split > *, .contact-grid > * { min-width: 0 }
 .slide .wrap { min-width: 0 }

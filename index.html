@@ -134,9 +134,13 @@
           <div class="views">
             <img src="asset/img/modello.webp" loading="lazy" alt="Modello digitale del mezzo di sollevamento nel Porto Canale">
             <img src="asset/img/rilievo.webp" loading="lazy" alt="Fotografia del mezzo durante il rilievo nel porto">
-            <span>Rilievo</span><span>Modello 3D</span>
-            <div class="handle"><svg><use href="#arrow"/></svg></div>
+            <div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></div>
             <input type="range" min="0" max="100" value="50" aria-label="Confronta il rilievo e il modello 3D" aria-valuetext="50% rilievo, 50% modello 3D">
+          </div>
+          <div class="view-options" role="group" aria-label="Vista del mezzo di sollevamento">
+            <button type="button" data-position="100" aria-pressed="false">Rilievo</button>
+            <button type="button" data-position="50" aria-pressed="true">Confronto</button>
+            <button type="button" data-position="0" aria-pressed="false">Modello 3D</button>
           </div>
           <figcaption>Il mezzo di sollevamento del Porto Canale di Cagliari, fotografato sul campo e ricostruito in 3D da un’altra angolazione.</figcaption>
         </figure>

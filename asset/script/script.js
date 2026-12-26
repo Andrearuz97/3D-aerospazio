@@ -60,11 +60,45 @@ hero.addEventListener('touchend', event => {
 const map = document.querySelector('#mappa')
 const comparison = document.querySelector('.views')
 const slider = comparison.querySelector('input')
-slider.addEventListener('input', () => {
+const viewOptions = document.querySelectorAll('.view-options button')
+
+function updateComparison() {
   const percent = slider.valueAsNumber
   comparison.style.setProperty('--position', percent + '%')
+  const isSplit = percent > 0 && percent < 100
+  comparison.toggleAttribute('data-full', !isSplit)
   slider.setAttribute('aria-valuetext', percent + '% rilievo, ' + (100 - percent) + '% modello 3D')
+  for (const button of viewOptions) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.position) === (isSplit ? 50 : percent)))
+  }
+}
+
+slider.addEventListener('input', updateComparison)
+updateComparison()
+viewOptions.forEach(button => {
+  button.addEventListener('click', () => {
+    slider.value = button.dataset.position
+    updateComparison()
+  })
 })
+
+function moveDivider(event) {
+  const bounds = comparison.getBoundingClientRect()
+  slider.valueAsNumber = 100 * (event.clientX - bounds.left) / bounds.width
+  updateComparison()
+}
+
+comparison.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return
+  comparison.setPointerCapture(event.pointerId)
+  slider.focus({ preventScroll: true })
+  if (event.pointerType === 'mouse') moveDivider(event)
+})
+function onDrag(event) {
+  if (event.isPrimary && comparison.hasPointerCapture(event.pointerId)) moveDivider(event)
+}
+comparison.addEventListener('pointermove', onDrag)
+comparison.addEventListener('pointerup', onDrag)
 
 const gaze = document.querySelector('[aria-controls="scenario"]')
 const [port, recording] = document.querySelectorAll('#scenario img')

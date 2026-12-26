@@ -23,7 +23,31 @@ header.addEventListener('focusout', event => {
 const slides = document.querySelectorAll('.slide')
 const counter = document.querySelector('.counter b')
 const track = document.querySelector('.track')
+const carousel = document.querySelector('.slides')
+const autoplay = document.querySelector('.autoplay')
+let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let slideTimer
 let current = 0
+
+function scheduleSlide() {
+  clearTimeout(slideTimer)
+  if (!paused && !document.hidden) {
+    slideTimer = setTimeout(() => changeSlide(1), 5000)
+  }
+}
+
+function setPaused(value) {
+  paused = value
+  autoplay.classList.toggle('paused', paused)
+  autoplay.setAttribute('aria-label', paused ? 'Avvia carosello' : 'Pausa carosello')
+  carousel.setAttribute('aria-live', paused ? 'polite' : 'off')
+  scheduleSlide()
+}
+
+autoplay.addEventListener('click', () => setPaused(!paused))
+document.addEventListener('visibilitychange', scheduleSlide)
+carousel.addEventListener('focusin', () => setPaused(true))
+setPaused(paused)
 
 function changeSlide(step) {
   slides[current].inert = true
@@ -33,6 +57,7 @@ function changeSlide(step) {
   slides[current].classList.add('active')
   counter.textContent = String(current + 1).padStart(2, '0')
   track.style.setProperty('--offset', current * 100 + '%')
+  scheduleSlide()
 }
 
 const [previous, next] = document.querySelectorAll('.controls button')

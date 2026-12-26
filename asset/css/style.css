@@ -119,6 +119,8 @@ h1 span, h2 span { color: var(--orange) }
   transition: .2s;
 }
 .controls svg { width: 23px; height: 23px }
+.autoplay svg { width: 18px; height: 18px }
+.autoplay.paused path:first-child, .autoplay:not(.paused) path:last-child { display: none }
 .counter { font-size: 14px; font-weight: 600; color: #c5ceda; margin-left: 18px; gap: 16px; font-variant-numeric: tabular-nums }
 .counter b { color: white }
 .track { width: 118px; height: 2px; background: #ffffff52 }

@@ -12,6 +12,14 @@
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box }
+:where(a, button, summary, .views, input[type="range"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(a, button, summary):focus:not(:focus-visible) { outline: none }
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
 body, p, h1, h2, h3 { margin: 0 }
 body { color: var(--ink); font: 500 16px/1.7 Manrope, sans-serif }
 button, a { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }

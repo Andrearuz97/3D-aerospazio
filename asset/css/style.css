@@ -37,7 +37,7 @@ header { position: absolute; inset: 0 0 auto; z-index: 3; color: white; border-b
   letter-spacing: -.048em;
   gap: 10px;
 }
-.brand svg { width: 2.15em; height: 2em }
+.brand svg { width: 2em; height: 2em }
 nav { gap: clamp(24px, 3vw, 58px); font-size: 15px; font-weight: 600 }
 nav a { position: relative; padding-block: 9px }
 nav a:after {
@@ -71,14 +71,11 @@ nav a:hover:after, nav a[aria-current]:after { transform: scaleX(1) }
 .active { opacity: 1; visibility: visible; z-index: 1 }
 .slide img { object-fit: cover; object-position: 70% center }
 .slide:first-child img {
-  inset: auto 0 0 auto;
-  width: 88%;
-  height: min(91%, 47vw);
-  bottom: max(0px, calc(48% - 23.5vw));
-  object-fit: fill;
-  mask-image: linear-gradient(transparent,black 16%,black 82%,transparent 100%),
-    linear-gradient(90deg,transparent,black 22%);
-  mask-composite: intersect;
+  left: auto;
+  width: 68%;
+  object-position: center 54%;
+  mask-image: linear-gradient(90deg, transparent, black 44%);
+  filter: contrast(1.12) saturate(.95);
 }
 .slide:before {
   content: '';
@@ -87,8 +84,8 @@ nav a:hover:after, nav a[aria-current]:after { transform: scaleX(1) }
     linear-gradient(#011326c9,transparent 30%,transparent 65%,#001226d9);
 }
 .slide:first-child:before {
-  background: linear-gradient(90deg,#05182e 12%,#041b32b8 32%,transparent 66%),
-    linear-gradient(#00162d88,transparent 34%, transparent 64%,#00112466 100%);
+  background: linear-gradient(90deg,#05182e 12%,#05182ee0 33%,#05182e15 73%),
+    linear-gradient(#001326ed,#00132680 14%,transparent 38%, transparent 58%,#01172dc9);
 }
 .slide .wrap { position: relative; z-index: 2 }
 .label, .location {
@@ -167,10 +164,42 @@ address a { display: flex; align-items: center; gap: 12px; width: fit-content; p
 .places button:hover { color: var(--orange) }
 #mappa { width: 100%; min-height: 315px; flex: 1; border: 0 }
 .end { font-size: 14px; border-top: 1px solid #ffffff40; padding-top: 26px; margin-top: 55px; gap: 18px; flex-wrap: wrap }
+figure { margin: 0 }
+figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
+.topics img { width: 100%; aspect-ratio: 1.65; object-fit: cover; border-radius: 8px; margin-bottom: 16px }
+.topics article:nth-child(2) img { object-position: center 63% }
+.topics article:last-child img { object-position: center 38% }
+.offices img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px }
+.views {
+  --position: 50%;
+  position: relative;
+  height: clamp(390px,35vw,550px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink);
+  color: white;
+}
+.views img, .views input { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; margin: 0 }
+.views img:first-child { object-position: 79% center }
+.views img:nth-child(2) { clip-path: inset(0 calc(100% - var(--position)) 0 0); object-position: 25% 60% }
+.views span { position: absolute; top: 16px; left: 16px; font-size: 13px; font-weight: 750; padding: 5px 12px; background: #05182ee6; border-radius: 4px }
+.views span + span { right: 16px; left: auto }
+.views input { opacity: 0; cursor: ew-resize; touch-action: pan-y }
+.views:focus-within { outline: 3px solid var(--orange); outline-offset: 4px }
+.handle { position: absolute; left: var(--position); width: 2px; height: 100%; background: white; display: grid; align-items: center; justify-items: center }
+.handle svg { width: 46px; height: 46px; border-radius: 50%; padding: 11px; background: var(--orange); color: var(--ink); margin-left: -22px; box-shadow: 0 2px 12px #071d3555 }
+.experiment { margin-top: 64px; display: grid; grid-template-columns: 1fr 1.35fr; gap: 6%; align-items: center; padding: clamp(22px,3vw,54px); border-radius: 12px; background: #f1f5f8 }
+.experiment h3 { font-size: clamp(30px,3vw,54px); line-height: 1.12; letter-spacing: -.05em }
+#scenario { aspect-ratio: 1.7; overflow: hidden; border-radius: 8px }
+#scenario img { width: 100%; height: 100%; object-fit: cover }
+@media(max-width:920px) {
+  .experiment { grid-template-columns: 1fr; gap: 26px }
+  .views { height: min(94vw,480px) }
+  .topics img { max-height: 340px }
+  .offices img { width: 100%; height: 180px; object-position: center 30% }
+}
 @media(max-width:1100px) {
   .wrap { width: 90% }
-  .slide:first-child img { width: 83%; height: 51vw; bottom: calc(50% - 25.5vw) }
-  .slide:first-child:before { background: linear-gradient(90deg,#05182e 17%,#031629aa 41%,transparent 70%) }
   .intro { max-width: 44vw }
   nav { gap: 20px; font-size: 14px }
   .split { gap: 5% }

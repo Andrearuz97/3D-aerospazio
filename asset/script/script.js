@@ -40,6 +40,29 @@ previous.addEventListener('click', () => changeSlide(-1))
 next.addEventListener('click', () => changeSlide(1))
 
 const map = document.querySelector('#mappa')
+const comparison = document.querySelector('.views')
+const slider = comparison.querySelector('input')
+slider.addEventListener('input', () => {
+  const percent = slider.valueAsNumber
+  comparison.style.setProperty('--position', percent + '%')
+  slider.setAttribute('aria-valuetext', percent + '% rilievo, ' + (100 - percent) + '% modello 3D')
+})
+
+const gaze = document.querySelector('[aria-controls="scenario"]')
+const [port, recording] = document.querySelectorAll('#scenario img')
+const caption = document.querySelector('.experiment figcaption')
+const initialCaption = caption.textContent
+
+gaze.addEventListener('click', () => {
+  const showRecording = recording.hidden
+  port.hidden = showRecording
+  recording.hidden = !showRecording
+  gaze.setAttribute('aria-pressed', String(showRecording))
+  gaze.textContent = showRecording ? 'Torna allo scenario' : 'Mostra il tracciato'
+  caption.textContent = showRecording
+    ? 'Tracciato originale di una prova di volo · AUSILIUM, pagina 6'
+    : initialCaption
+})
 const places = document.querySelectorAll('.places button')
 const addresses = document.querySelectorAll('.offices a')
 

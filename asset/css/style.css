@@ -143,8 +143,8 @@ details { margin-top: 0; padding-block: 18px }
 details + details, .document + .document { border-top: 0; margin-top: 0 }
 #documenti { padding-top: 0 }
 .document { gap: 32px; flex-wrap: wrap }
-.document div { margin-right: auto }
-.document .link { margin: 0 }
+.document div { flex: 1 1 390px }
+.document .link { margin: 0; min-height: 44px }
 .document div p:not(.label) { margin-top: 4px }
 footer { background: var(--ink); color: #dfeaf4 }
 footer h2, footer h3, footer .wrap .label { color: white }
@@ -169,7 +169,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 .topics img { width: 100%; aspect-ratio: 1.65; object-fit: cover; border-radius: 8px; margin-bottom: 16px }
 .topics article:nth-child(2) img { object-position: center 63% }
 .topics article:last-child img { object-position: center 38% }
-.offices img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px }
+.offices img { width: 100%; height: 155px; object-fit: cover; object-position: center 29%; border-radius: 8px }
 .views {
   --position: 50%;
   position: relative;
@@ -192,11 +192,18 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 .experiment h3 { font-size: clamp(30px,3vw,54px); line-height: 1.12; letter-spacing: -.05em }
 #scenario { aspect-ratio: 1.7; overflow: hidden; border-radius: 8px }
 #scenario img { width: 100%; height: 100%; object-fit: cover }
-@media(max-width:920px) {
-  .experiment { grid-template-columns: 1fr; gap: 26px }
-  .views { height: min(94vw,480px) }
-  .topics img { max-height: 340px }
-  .offices img { width: 100%; height: 180px; object-position: center 30% }
+.hero { touch-action: pan-y pinch-zoom }
+.offices { column-gap: 8% }
+.views input { touch-action: pan-y pinch-zoom }
+.views:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px }
+.experiment > *, .split > *, .contact-grid > * { min-width: 0 }
+.slide .wrap { min-width: 0 }
+@media(min-width:921px) and (max-width:1220px) {
+  .contact-grid { gap: 4%; grid-template-columns: 1.05fr 1fr }
+  .topics { gap: 3% }
+  .experiment { grid-template-columns: 1fr 1.1fr; gap: 4% }
+  .document { gap: 20px }
+  .document .link { gap: 8px }
 }
 @media(max-width:1100px) {
   .wrap { width: 90% }
@@ -205,28 +212,59 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .split { gap: 5% }
 }
 @media(max-width:920px) {
+  :root { --bar: 72px }
+  .experiment { grid-template-columns: 1fr; gap: 26px; margin-top: 40px }
+  .views { height: min(94vw,480px) }
+  #ausilium figure { order: 2 }
+  .contact { min-height: 44px }
+  .controls button { min-width: 44px; min-height: 44px }
+  .places button, address a { min-height: 44px }
+  .section { padding-block: clamp(44px,7vw,64px) }
+  .document { gap: 18px 26px; padding-block: 22px }
+  .document div { flex-basis: 100% }
+  .end { margin-top: 32px }
   .contact-grid { grid-template-columns: 1fr; gap: 32px }
   .toggle { display: grid; width: 42px; height: 44px; align-content: center; justify-content: end; gap: 6px }
   .toggle span { width: 24px; height: 2px; background: white }
   .toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg) }
   .toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg) }
   .contact { margin-left: auto }
-  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 24px 5% 34px; background: var(--ink); font-size: 18px }
+  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; max-height: calc(100dvh - var(--bar)); overflow-y: auto; padding: 16px 5% 26px; background: var(--ink); font-size: 18px; box-shadow: 0 16px 30px #00132640 }
+  nav a { width: 100%; padding: 10px 0; border-top: 1px solid #ffffff24 }
+  nav a:after { width: 32px }
   header.open { background: var(--ink) }
   .open nav { display: grid; justify-items: start; gap: 8px }
-  .slide :is(h1,h2) { font-size: 6.5vw }
   .topics { grid-template-columns: 1fr; gap: 28px }
   .split, #ausilium { grid-template-columns: 1fr; gap: 32px }
   .split img { min-height: 0; aspect-ratio: 1.9; height: auto }
-  #ausilium img { order: 2 }
+  .views img { height: 100%; aspect-ratio: auto }
 }
-@media(max-width:840px) {
-  :root { --bar: 72px }
+@media(min-width:620px) and (max-width:920px) {
+  .topics article { display: grid; grid-template-columns: 36% 1fr; column-gap: 26px; align-items: start }
+  .topics img { grid-row: span 2; height: 100%; margin: 0; max-height: 225px }
+  .topics article p:not(.label) { margin-top: 8px }
+  .hero { height: clamp(560px,72vw,650px) }
+  .slide :is(h1,h2) { font-size: 6.7vw }
+  .slide:first-child img { width: 62%; object-position: 50% center }
+  .slide img { object-position: 60% center }
+  .intro { font-size: 16px; max-width: 48vw }
+  .controls { bottom: 5% }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 24px }
+  .offices { gap: 18px; font-size: 14px }
+  .offices h3 { font-size: 15px }
+  .offices img { height: 130px }
+  .places { gap: 16px; padding-inline: 16px; font-size: 14px }
+  .views { height: 430px }
+  .experiment { grid-template-columns: 1fr 1fr; gap: 22px }
+  .experiment .cta { padding: 12px 18px; margin-top: 20px }
+}
+@media(max-width:619px) {
+  :root { --bar: 66px }
   .wrap { width: 89% }
   .brand { font-size: clamp(14px,4.2vw,19px); gap: 6px }
   .contact { font-size: 13px; padding: 7px 10px; gap: 6px }
   .contact svg { width: 16px }
-  .hero { height: auto; --photo: min(74vw,380px) }
+  .hero { height: auto; --photo: clamp(166px,min(72vw,32svh),340px) }
   .slides { display: grid }
   .slide { grid-area: 1 / 1; position: relative; padding: calc(var(--bar) + var(--photo) - 22px) 0 106px; align-items: start }
   .slide img, .slide:first-child img {
@@ -234,32 +272,58 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
     width: 100%;
     height: var(--photo);
     object-fit: cover;
-    object-position: 100% center;
+    object-position: center 52%;
     mask-image: none;
   }
   .slide:before, .slide:first-child:before {
     height: calc(var(--photo) + var(--bar));
     background: linear-gradient(#05182e var(--bar),transparent 28%,transparent 66%,#05182e 99%);
   }
-  .slide :is(h1,h2) { font-size: clamp(36px,10.7vw,62px); margin: 14px 0 16px }
+  .slide :is(h1,h2) { font-size: clamp(32px,10.7vw,60px); margin: 14px 0 16px }
   .label { font-size: 10px; gap: 12px }
   .label:before { width: 32px; height: 2px }
   .intro { max-width: 34em; font-size: 16px }
   .cta { margin-top: 24px; padding: 13px 20px; font-size: 15px }
   .controls { bottom: 30px; gap: 9px }
-  .controls button { width: 41px; height: 41px }
+  .controls button { width: 44px; height: 44px }
   .counter { gap: 10px; margin-left: 10px; font-size: 12px }
   .track { width: 13vw }
-  .location { font-size: 9px; letter-spacing: .08em; gap: 4px }
+  .location { font-size: 9px; letter-spacing: .04em; gap: 3px }
   .location svg { width: 14px }
   .section { padding-block: 48px }
-  .document { gap: 24px; font-size: 14px }
+  .document { gap: 16px; font-size: 14px }
   .document .link { gap: 6px }
   .split img { aspect-ratio: 1.45 }
+  .views img { aspect-ratio: auto }
+  .topics { margin-top: 28px }
+  .topics img { display: block }
+  .section p:not(.label) { margin-top: 12px }
+  .section .label { margin-bottom: 15px }
+  .document .link { padding-top: 6px }
+  .fieldwork { margin-top: 40px; line-height: 1.25 }
+  summary { line-height: 1.35; font-size: 18px }
+  .offices { gap: 18px 6%; font-size: 14px }
+  .offices h3 { font-size: 15px }
+  .places { padding-inline: 16px; gap: 22px }
+  #mappa { min-height: 275px }
+  .contact-grid { gap: 24px }
+  .end { font-size: 13px }
+  .end a { padding-block: 10px }
 }
-@media(max-width:380px) {
+@media(max-width:400px) {
   .location { display: none }
   .contact svg { display: none }
+  .controls .counter { margin-left: auto }
+  .track { width: 20vw }
+  .slide { padding-bottom: 90px }
+  .controls { bottom: 22px }
+  .intro { font-size: 15px; line-height: 1.5 }
+  .cta { margin-top: 18px }
+  .brand { font-size: 4.1vw }
+  .label { letter-spacing: .14em }
+  .contact { padding-inline: 9px }
+  .section h2 { font-size: 10vw }
+  .places { gap: 18px; font-size: 14px }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior: auto }

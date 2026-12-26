@@ -39,6 +39,24 @@ const [previous, next] = document.querySelectorAll('.controls button')
 previous.addEventListener('click', () => changeSlide(-1))
 next.addEventListener('click', () => changeSlide(1))
 
+const hero = document.querySelector('.hero')
+let touchStart
+
+hero.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null
+}, { passive: true })
+
+hero.addEventListener('touchend', event => {
+  if (!touchStart) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - touchStart.clientX
+  const dy = end.clientY - touchStart.clientY
+  touchStart = null
+  if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    changeSlide(dx < 0 ? 1 : -1)
+  }
+})
+
 const map = document.querySelector('#mappa')
 const comparison = document.querySelector('.views')
 const slider = comparison.querySelector('input')

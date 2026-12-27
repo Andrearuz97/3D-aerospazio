@@ -5,14 +5,18 @@ const sections = Array.from(navLinks, link => document.querySelector(link.hash))
 const year = document.querySelector('#copyright-year')
 year.textContent = new Date().getFullYear()
 
+function anchorOffset(section) {
+  return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+    parseFloat(getComputedStyle(section).scrollMarginTop)
+}
+
 function updateHeader() {
   const scrolled = window.scrollY > 8
   if (scrolled !== header.classList.contains('scrolled')) {
     header.classList.toggle('scrolled', scrolled)
     scheduleSlide()
   }
-  const barBottom = header.getBoundingClientRect().bottom + 12
-  const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= barBottom)
+  const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= anchorOffset(section) + 2)
   navLinks.forEach((link, index) => {
     if (index === currentSection) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
@@ -39,7 +43,7 @@ document.addEventListener('click', event => {
   if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const target = document.getElementById(link.hash.slice(1))
   if (!target || reducedMotion.matches) return
-  const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 10)
+  const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - anchorOffset(target))
   if (Math.abs(destination - window.scrollY) > 2) transition.classList.add('show')
 })
 document.addEventListener('keydown', event => {

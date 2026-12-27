@@ -9,7 +9,8 @@
   --orange: #ff702e;
   --hairline: #d7dfe7;
   --bar: clamp(82px, 7vw, 104px);
-  scroll-padding-top: calc(var(--bar) + 10px);
+  --section-space: clamp(64px, 6.4vw, 112px);
+  scroll-padding-top: calc(var(--bar) + clamp(16px, 3svh, 32px));
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box }
@@ -151,7 +152,10 @@ h1 span, h2 span { color: var(--orange) }
 .track:before { content: ''; display: block; width: 33.333%; height: 100%; background: var(--orange); transform: translateX(var(--offset,0%)); transition: transform .4s }
 .location { margin-left: auto; font-size: 11px; gap: 9px; text-shadow: 0 1px 5px #05182e }
 .location svg { width: 18px; color: var(--orange) }
-.section { padding-block: clamp(64px, 6.4vw, 112px) }
+.section {
+  padding-block: var(--section-space);
+  scroll-margin-top: calc(0px - var(--section-space));
+}
 .section .label { margin-bottom: 22px; color: #3c5269 }
 .section p:not(.label) { color: #46596d; margin-top: 18px; max-width: 65ch }
 .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7%; align-items: center }
@@ -170,7 +174,7 @@ details[open] summary:after { content: '−' }
 .fieldwork { margin-top: 56px; margin-bottom: 20px; font-size: clamp(24px, 2.3vw, 36px) }
 details { margin-top: 0; padding-block: 18px }
 details + details, .document + .document { border-top: 0; margin-top: 0 }
-#documenti { padding-top: 0 }
+#documenti { padding-top: 0; scroll-margin-top: 0 }
 .document { gap: 32px; flex-wrap: wrap }
 .document div { flex: 1 1 390px }
 .document .link { margin: 0; min-height: 44px }
@@ -260,7 +264,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .contact { min-height: 44px }
   .controls button { min-width: 44px; min-height: 44px }
   .places button, address a { min-height: 44px }
-  .section { padding-block: clamp(44px,7vw,64px) }
+  :root { --section-space: clamp(44px,7vw,64px) }
   .document { gap: 18px 26px; padding-block: 22px }
   .document div { flex-basis: 100% }
   .end { margin-top: 32px }
@@ -281,9 +285,11 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .views img { height: 100%; aspect-ratio: auto }
 }
 @media(min-width:620px) and (max-width:920px) {
-  .topics article { display: grid; grid-template-columns: 36% 1fr; column-gap: 26px; align-items: start }
-  .topics img { grid-row: span 2; height: 100%; margin: 0; max-height: 225px }
-  .topics article p:not(.label) { margin-top: 8px }
+  #azienda img { aspect-ratio: auto; height: clamp(190px,32svh,380px) }
+  .topics { margin-top: 24px; gap: 16px }
+  .topics article { display: grid; grid-template-columns: 36% 1fr; column-gap: 26px; align-items: start; padding-top: 16px }
+  .topics img { grid-row: span 2; height: 100%; margin: 0; max-height: clamp(110px,17svh,225px); align-self: center }
+  .topics article p:not(.label) { margin-top: 8px; font-size: 15px; line-height: 1.55 }
   .hero { height: clamp(560px,72vw,650px) }
   .slide :is(h1,h2) { font-size: 6.7vw }
   .slide:first-child img { width: 62%; object-position: 50% center }
@@ -300,6 +306,9 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .experiment .cta { padding: 12px 18px; margin-top: 20px }
 }
 @media(max-width:619px) {
+  #azienda { gap: 22px }
+  #azienda img { aspect-ratio: 1.8 }
+  #azienda .link { margin-top: 20px }
   :root { --bar: 66px }
   .wrap { width: 89% }
   .brand { font-size: clamp(14px,4.2vw,19px); gap: 6px }
@@ -331,7 +340,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .track { width: 13vw }
   .location { font-size: 9px; letter-spacing: .04em; gap: 3px }
   .location svg { width: 14px }
-  .section { padding-block: 48px }
+  :root { --section-space: 48px }
   .document { gap: 16px; font-size: 14px }
   .document .link { gap: 6px }
   .split img { aspect-ratio: 1.45 }

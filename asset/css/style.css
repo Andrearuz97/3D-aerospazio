@@ -9,7 +9,6 @@
   --orange: #ff702e;
   --hairline: #d7dfe7;
   --bar: clamp(82px, 7vw, 104px);
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar) + 10px);
   -webkit-tap-highlight-color: transparent;
 }
@@ -46,6 +45,29 @@ header.scrolled { background-color: var(--ink); box-shadow: 0 4px 16px #04193024
   gap: 10px;
 }
 .brand svg { width: 2em; height: 2em }
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  background: var(--ink);
+  color: white;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-transition svg { width: clamp(88px,16vmin,164px); height: auto; aspect-ratio: 1 }
+.page-transition strong { font-size: clamp(22px,4vmin,42px); letter-spacing: -.05em; text-transform: uppercase }
+.page-transition::after { content: ''; width: 140px; height: 3px; background: var(--orange) }
+.page-transition.show { visibility: visible; pointer-events: auto; animation: reveal-page 950ms ease forwards }
+.page-transition.show::after { animation: draw-line 700ms ease-out }
+@keyframes reveal-page {
+  0%, 68% { opacity: 1 }
+  100% { opacity: 0; visibility: hidden }
+}
+@keyframes draw-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 nav { gap: clamp(24px, 3vw, 58px); font-size: 15px; font-weight: 600 }
 nav a { position: relative; padding-block: 9px }
 nav a:after {
@@ -350,6 +372,6 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .slide { padding-bottom: 78px }
 }
 @media(prefers-reduced-motion:reduce) {
-  :root { scroll-behavior: auto }
+  .page-transition { display: none }
   * { transition: none !important }
 }

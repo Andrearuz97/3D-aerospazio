@@ -6,7 +6,11 @@ const year = document.querySelector('#copyright-year')
 year.textContent = new Date().getFullYear()
 
 function updateHeader() {
-  header.classList.toggle('scrolled', window.scrollY > 8)
+  const scrolled = window.scrollY > 8
+  if (scrolled !== header.classList.contains('scrolled')) {
+    header.classList.toggle('scrolled', scrolled)
+    scheduleSlide()
+  }
   const barBottom = header.getBoundingClientRect().bottom + 12
   const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= barBottom)
   navLinks.forEach((link, index) => {
@@ -17,7 +21,6 @@ function updateHeader() {
 
 document.addEventListener('scroll', updateHeader, { passive: true })
 window.addEventListener('resize', updateHeader)
-updateHeader()
 
 function setMenu(open) {
   header.classList.toggle('open', open)
@@ -25,8 +28,19 @@ function setMenu(open) {
 }
 
 toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')))
+const transition = document.querySelector('.page-transition')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+transition.addEventListener('animationend', event => {
+  if (event.animationName === 'reveal-page') transition.classList.remove('show')
+})
 document.addEventListener('click', event => {
   if (!header.contains(event.target) || event.target.closest('a')) setMenu(false)
+  const link = event.target.closest('a[href^="#"]')
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const target = document.getElementById(link.hash.slice(1))
+  if (!target || reducedMotion.matches) return
+  const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 10)
+  if (Math.abs(destination - window.scrollY) > 2) transition.classList.add('show')
 })
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('open')) {
@@ -43,13 +57,14 @@ const counter = document.querySelector('.counter b')
 const track = document.querySelector('.track')
 const carousel = document.querySelector('.slides')
 const autoplay = document.querySelector('.autoplay')
-let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let paused = reducedMotion.matches
 let slideTimer
 let current = 0
+let touchStart
 
 function scheduleSlide() {
   clearTimeout(slideTimer)
-  if (!paused && !document.hidden) {
+  if (!paused && !document.hidden && !touchStart && !header.classList.contains('scrolled')) {
     slideTimer = setTimeout(() => changeSlide(1), 5000)
   }
 }
@@ -64,7 +79,10 @@ function setPaused(value) {
 
 autoplay.addEventListener('click', () => setPaused(!paused))
 document.addEventListener('visibilitychange', scheduleSlide)
-carousel.addEventListener('focusin', () => setPaused(true))
+carousel.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) setPaused(true)
+})
+updateHeader()
 setPaused(paused)
 
 function changeSlide(step) {
@@ -83,20 +101,31 @@ previous.addEventListener('click', () => changeSlide(-1))
 next.addEventListener('click', () => changeSlide(1))
 
 const hero = document.querySelector('.hero')
-let touchStart
 
 hero.addEventListener('touchstart', event => {
+  clearTimeout(slideTimer)
   touchStart = event.touches.length === 1 ? event.touches[0] : null
 }, { passive: true })
 
+hero.addEventListener('touchcancel', () => {
+  touchStart = null
+  scheduleSlide()
+})
+
 hero.addEventListener('touchend', event => {
-  if (!touchStart) return
+  if (event.touches.length) return
+  if (!touchStart) {
+    scheduleSlide()
+    return
+  }
   const end = event.changedTouches[0]
   const dx = end.clientX - touchStart.clientX
   const dy = end.clientY - touchStart.clientY
   touchStart = null
   if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.5) {
     changeSlide(dx < 0 ? 1 : -1)
+  } else {
+    scheduleSlide()
   }
 })
 

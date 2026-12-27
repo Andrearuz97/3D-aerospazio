@@ -246,7 +246,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 .experiment h3 { font-size: clamp(30px,3vw,54px); line-height: 1.12; letter-spacing: -.05em }
 #scenario { aspect-ratio: 1.7; overflow: hidden; border-radius: 8px }
 #scenario img { width: 100%; height: 100%; object-fit: cover }
-.hero { touch-action: pan-y pinch-zoom }
+.hero { touch-action: pan-y pinch-zoom; overflow-anchor: none }
 .offices { column-gap: 8% }
 .views:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px }
 .experiment > *, .split > *, .contact-grid > * { min-width: 0 }
@@ -266,7 +266,11 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 }
 @media(max-width:920px) {
   :root { --bar: 72px }
-  .hero { min-height: 100vh; min-height: 100dvh }
+  .hero {
+    --hero-screen: 100svh;
+    min-height: 100vh;
+    min-height: var(--hero-screen);
+  }
   .experiment { grid-template-columns: 1fr; gap: 26px; margin-top: 40px }
   .views { height: min(94vw,480px) }
   #ausilium figure { order: 2 }
@@ -294,6 +298,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .views img { height: 100%; aspect-ratio: auto }
 }
 @media(min-width:620px) and (max-width:920px) {
+  .slide .intro { min-height: 4lh }
   #azienda img { aspect-ratio: auto; height: clamp(190px,32svh,380px) }
   .topics { margin-top: 24px; gap: 16px }
   .topics article { display: grid; grid-template-columns: 36% 1fr; column-gap: 26px; align-items: start; padding-top: 16px }
@@ -323,7 +328,10 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .brand { font-size: clamp(14px,4.2vw,19px); gap: 6px }
   .contact { font-size: 13px; padding: 7px 10px; gap: 6px }
   .contact svg { width: 16px }
-  .hero { height: auto; --photo: clamp(150px,min(88vw,39svh,100svh - 430px),380px) }
+  .hero {
+    height: auto;
+    --photo: clamp(150px, min(88vw, var(--hero-screen) * .39, var(--hero-screen) - 430px), 380px);
+  }
   .slides { display: grid; min-height: inherit }
   .slide { grid-area: 1 / 1; position: relative; padding: calc(var(--bar) + var(--photo) - 22px) 0 106px; align-content: center }
   .slide img, .slide:first-child img {
@@ -341,7 +349,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .slide :is(h1,h2) { font-size: clamp(32px,10.7vw,60px); margin: 14px 0 16px }
   .label { font-size: 10px; gap: 12px }
   .label:before { width: 32px; height: 2px }
-  .intro { max-width: 34em; font-size: 16px }
+  .intro { max-width: 34em; font-size: 16px; min-height: 3lh }
   .cta { margin-top: 24px; padding: 13px 20px; font-size: 15px }
   .controls { bottom: 30px; gap: 9px }
   .controls button { width: 44px; height: 44px }
@@ -383,6 +391,9 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .contact { padding-inline: 9px }
   .section h2 { font-size: 10vw }
   .places { gap: 18px; font-size: 14px }
+}
+@media(max-width:355px) {
+  .slide .intro { min-height: 4lh }
 }
 @media(max-width:400px) and (max-height:650px) {
   .slide :is(h1,h2) { margin-block: 10px 12px }

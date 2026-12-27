@@ -4,6 +4,23 @@ const navLinks = document.querySelectorAll('nav a')
 const sections = Array.from(navLinks, link => document.querySelector(link.hash))
 const year = document.querySelector('#copyright-year')
 year.textContent = new Date().getFullYear()
+const hero = document.querySelector('.hero')
+const compactScreen = window.matchMedia('(max-width: 920px)')
+let heroWidth = window.innerWidth
+let atTop = true
+
+// Keep the cover stable when the mobile browser bar collapses mid-scroll.
+function syncHeroHeight() {
+  const top = window.scrollY <= 0
+  if (top === atTop && heroWidth === window.innerWidth) return
+  atTop = top
+  heroWidth = window.innerWidth
+  hero.style.removeProperty('--hero-screen')
+  if (!atTop && compactScreen.matches) {
+    hero.style.setProperty('--hero-screen', getComputedStyle(hero).minHeight)
+  }
+  scheduleSlide()
+}
 
 function anchorOffset(section) {
   return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
@@ -11,11 +28,8 @@ function anchorOffset(section) {
 }
 
 function updateHeader() {
-  const scrolled = window.scrollY > 8
-  if (scrolled !== header.classList.contains('scrolled')) {
-    header.classList.toggle('scrolled', scrolled)
-    scheduleSlide()
-  }
+  syncHeroHeight()
+  header.classList.toggle('scrolled', window.scrollY > 8)
   const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= anchorOffset(section) + 2)
   navLinks.forEach((link, index) => {
     if (index === currentSection) link.setAttribute('aria-current', 'location')
@@ -66,10 +80,16 @@ let slideTimer
 let current = 0
 let touchStart
 
+function canAutoplay() {
+  return !paused && !document.hidden && !touchStart && window.scrollY <= 0
+}
+
 function scheduleSlide() {
   clearTimeout(slideTimer)
-  if (!paused && !document.hidden && !touchStart && !header.classList.contains('scrolled')) {
-    slideTimer = setTimeout(() => changeSlide(1), 5000)
+  if (canAutoplay()) {
+    slideTimer = setTimeout(() => {
+      if (canAutoplay()) changeSlide(1)
+    }, 5000)
   }
 }
 
@@ -103,8 +123,6 @@ function changeSlide(step) {
 const [previous, next] = document.querySelectorAll('.controls button')
 previous.addEventListener('click', () => changeSlide(-1))
 next.addEventListener('click', () => changeSlide(1))
-
-const hero = document.querySelector('.hero')
 
 hero.addEventListener('touchstart', event => {
   clearTimeout(slideTimer)

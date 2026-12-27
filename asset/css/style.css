@@ -10,6 +10,7 @@
   --hairline: #d7dfe7;
   --bar: clamp(82px, 7vw, 104px);
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 10px);
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box }
@@ -29,7 +30,8 @@ svg { width: 21px; height: 21px; flex: none }
 .left { transform: rotate(180deg) }
 .down { transform: rotate(90deg) }
 .wrap { width: min(87%, 1440px); margin-inline: auto }
-header { position: absolute; inset: 0 0 auto; z-index: 3; color: white; border-bottom: 1px solid #ffffff38 }
+header { position: fixed; inset: 0 0 auto; z-index: 3; color: white; border-bottom: 1px solid #ffffff38; transition: background-color .2s, box-shadow .2s }
+header.scrolled { background-color: var(--ink); box-shadow: 0 4px 16px #04193024 }
 .bar, nav, .brand, .contact, .cta, .controls, .counter, .location, .link, .document, .end {
   display: flex;
   align-items: center;
@@ -154,6 +156,9 @@ details + details, .document + .document { border-top: 0; margin-top: 0 }
 footer { background: var(--ink); color: #dfeaf4 }
 footer h2, footer h3, footer .wrap .label { color: white }
 footer h3 { margin-bottom: 14px }
+.end .vat { font-size: .94em; color: #b6c8db; margin-top: 3px }
+.end a { font-weight: 700; padding-block: 10px }
+footer.section { padding-bottom: 36px }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.24fr; gap: 7% }
 address { margin: 30px 0; font-style: normal }
 address a { display: flex; align-items: center; gap: 12px; width: fit-content; padding-block: 6px }

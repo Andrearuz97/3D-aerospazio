@@ -1,5 +1,23 @@
 const header = document.querySelector('header')
 const toggle = document.querySelector('.toggle')
+const navLinks = document.querySelectorAll('nav a')
+const sections = Array.from(navLinks, link => document.querySelector(link.hash))
+const year = document.querySelector('#copyright-year')
+year.textContent = new Date().getFullYear()
+
+function updateHeader() {
+  header.classList.toggle('scrolled', window.scrollY > 8)
+  const barBottom = header.getBoundingClientRect().bottom + 12
+  const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= barBottom)
+  navLinks.forEach((link, index) => {
+    if (index === currentSection) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  })
+}
+
+document.addEventListener('scroll', updateHeader, { passive: true })
+window.addEventListener('resize', updateHeader)
+updateHeader()
 
 function setMenu(open) {
   header.classList.toggle('open', open)

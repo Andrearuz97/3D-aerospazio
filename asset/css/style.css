@@ -62,10 +62,10 @@ header.scrolled { background-color: var(--ink); box-shadow: 0 4px 16px #04193024
 .page-transition svg { width: clamp(88px,16vmin,164px); height: auto; aspect-ratio: 1 }
 .page-transition strong { font-size: clamp(22px,4vmin,42px); letter-spacing: -.05em; text-transform: uppercase }
 .page-transition::after { content: ''; width: 140px; height: 3px; background: var(--orange) }
-.page-transition.show { visibility: visible; pointer-events: auto; animation: reveal-page 950ms ease forwards }
-.page-transition.show::after { animation: draw-line 700ms ease-out }
+.page-transition.show { visibility: visible; pointer-events: auto; animation: reveal-page 450ms ease forwards }
+.page-transition.show::after { animation: draw-line 280ms ease-out }
 @keyframes reveal-page {
-  0%, 68% { opacity: 1 }
+  0%, 60% { opacity: 1 }
   100% { opacity: 0; visibility: hidden }
 }
 @keyframes draw-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }

@@ -118,7 +118,8 @@ nav a[aria-current]:after { transform: scaleX(1) }
   background: linear-gradient(90deg,#05182e 12%,#05182ee0 33%,#05182e15 73%),
     linear-gradient(#001326ed,#00132680 14%,transparent 38%, transparent 58%,#01172dc9);
 }
-.slide .wrap { position: relative; z-index: 2 }
+.slide .wrap { position: relative; z-index: 2; min-width: 0; opacity: 0; transition: opacity .14s }
+.slide.active .wrap { opacity: 1; transition: opacity .24s .14s }
 .label, .location {
   display: flex;
   align-items: center;
@@ -246,11 +247,13 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 .experiment h3 { font-size: clamp(30px,3vw,54px); line-height: 1.12; letter-spacing: -.05em }
 #scenario { aspect-ratio: 1.7; overflow: hidden; border-radius: 8px }
 #scenario img { width: 100%; height: 100%; object-fit: cover }
-.hero { touch-action: pan-y pinch-zoom; overflow-anchor: none }
+.hero { touch-action: pan-y pinch-zoom; overflow-anchor: none; contain: paint }
 .offices { column-gap: 8% }
 .views:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px }
 .experiment > *, .split > *, .contact-grid > * { min-width: 0 }
-.slide .wrap { min-width: 0 }
+@media(min-width:921px) {
+  .slide .intro { min-height: 3lh }
+}
 @media(min-width:921px) and (max-width:1220px) {
   .contact-grid { gap: 4%; grid-template-columns: 1.05fr 1fr }
   .topics { gap: 3% }
@@ -333,7 +336,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
     --photo: clamp(150px, min(88vw, var(--hero-screen) * .39, var(--hero-screen) - 430px), 380px);
   }
   .slides { display: grid; min-height: inherit }
-  .slide { grid-area: 1 / 1; position: relative; padding: calc(var(--bar) + var(--photo) - 22px) 0 106px; align-content: center }
+  .slide { grid-area: 1 / 1; position: relative; height: auto; padding: calc(var(--bar) + var(--photo) - 22px) 0 106px; align-content: center }
   .slide img, .slide:first-child img {
     inset: var(--bar) 0 auto;
     width: 100%;
@@ -382,8 +385,8 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
   .contact svg { display: none }
   .controls .counter { margin-left: auto }
   .track { width: 20vw }
-  .slide { padding-bottom: 90px }
-  .controls { bottom: 22px }
+  .slide { padding-bottom: clamp(78px,var(--hero-screen) - 560px,90px) }
+  .controls { bottom: clamp(16px,var(--hero-screen) - 628px,22px) }
   .intro { font-size: 15px; line-height: 1.5 }
   .cta { margin-top: 18px }
   .brand { font-size: 4.1vw }
@@ -394,11 +397,6 @@ figcaption { margin-top: 12px; font-size: 14px; color: #485e72 }
 }
 @media(max-width:355px) {
   .slide .intro { min-height: 4lh }
-}
-@media(max-width:400px) and (max-height:650px) {
-  .slide :is(h1,h2) { margin-block: 10px 12px }
-  .controls { bottom: 16px }
-  .slide { padding-bottom: 78px }
 }
 @media(prefers-reduced-motion:reduce) {
   .page-transition { display: none }

@@ -6,20 +6,20 @@ const year = document.querySelector('#copyright-year')
 year.textContent = new Date().getFullYear()
 const hero = document.querySelector('.hero')
 const compactScreen = window.matchMedia('(max-width: 920px)')
-let heroWidth = window.innerWidth
+let heroWidth = 0
+let sectionStarts = []
+let activeSection = -1
 let atTop = true
 
-// Keep the cover stable when the mobile browser bar collapses mid-scroll.
-function syncHeroHeight() {
-  const top = window.scrollY <= 0
-  if (top === atTop && heroWidth === window.innerWidth) return
-  atTop = top
-  heroWidth = window.innerWidth
+// Keep one viewport measurement through toolbar changes and fractional resizes.
+function sizeHero() {
+  const width = document.documentElement.clientWidth
+  if (hero.style.getPropertyValue('--hero-screen') && compactScreen.matches && Math.abs(width - heroWidth) < 32) return
+  heroWidth = width
   hero.style.removeProperty('--hero-screen')
-  if (!atTop && compactScreen.matches) {
+  if (compactScreen.matches) {
     hero.style.setProperty('--hero-screen', getComputedStyle(hero).minHeight)
   }
-  scheduleSlide()
 }
 
 function anchorOffset(section) {
@@ -28,17 +28,33 @@ function anchorOffset(section) {
 }
 
 function updateHeader() {
-  syncHeroHeight()
-  header.classList.toggle('scrolled', window.scrollY > 8)
-  const currentSection = sections.findLastIndex(section => section.getBoundingClientRect().top <= anchorOffset(section) + 2)
-  navLinks.forEach((link, index) => {
-    if (index === currentSection) link.setAttribute('aria-current', 'location')
-    else link.removeAttribute('aria-current')
-  })
+  const y = window.scrollY
+  if (atTop !== (y <= 0)) {
+    atTop = y <= 0
+    scheduleSlide()
+  }
+  header.classList.toggle('scrolled', y > 8)
+  const index = sectionStarts.findLastIndex(start => start <= y + 2)
+  if (index === activeSection) return
+  navLinks[activeSection]?.removeAttribute('aria-current')
+  navLinks[index]?.setAttribute('aria-current', 'location')
+  activeSection = index
 }
 
+// Measure section positions only when the layout changes, not on every scroll.
+function measureSections() {
+  sectionStarts = sections.map(section => section.getBoundingClientRect().top + window.scrollY - anchorOffset(section))
+  updateHeader()
+}
+
+sizeHero()
+const layoutObserver = new ResizeObserver(measureSections)
+document.querySelectorAll('main > section, header, footer').forEach(element => layoutObserver.observe(element))
 document.addEventListener('scroll', updateHeader, { passive: true })
-window.addEventListener('resize', updateHeader)
+window.addEventListener('resize', () => {
+  sizeHero()
+  measureSections()
+})
 
 function setMenu(open) {
   header.classList.toggle('open', open)
@@ -106,7 +122,7 @@ document.addEventListener('visibilitychange', scheduleSlide)
 carousel.addEventListener('focusin', event => {
   if (event.target.matches(':focus-visible')) setPaused(true)
 })
-updateHeader()
+measureSections()
 setPaused(paused)
 
 function changeSlide(step) {
@@ -127,6 +143,14 @@ next.addEventListener('click', () => changeSlide(1))
 hero.addEventListener('touchstart', event => {
   clearTimeout(slideTimer)
   touchStart = event.touches.length === 1 ? event.touches[0] : null
+}, { passive: true })
+
+// A vertical drag must never turn into a slide change at the end of the gesture.
+hero.addEventListener('touchmove', event => {
+  if (!touchStart) return
+  const { clientX, clientY } = event.touches[0]
+  const dy = Math.abs(clientY - touchStart.clientY)
+  if (dy > 10 && dy >= Math.abs(clientX - touchStart.clientX)) touchStart = null
 }, { passive: true })
 
 hero.addEventListener('touchcancel', () => {
